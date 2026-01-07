@@ -9,6 +9,10 @@ public class Main {
         try(var context = new AnnotationConfigApplicationContext(ProjectConfig.class)) {
             var parrot = context.getBean(io.arvin.model.Parrot.class);
             System.out.println("Parrot name: " + parrot.getName());
+            var parrot2 = context.getBean(io.arvin.model.Parrot.class);
+            System.out.println("Parrot2 name: " + (parrot == parrot2));
+            var parrot3 = context.getBean(io.arvin.model.Parrot.class);
+            System.out.println("Parrot3 name: " + (parrot == parrot3));            
         }
     }
 }
