@@ -7,7 +7,7 @@ import lombok.Setter;
 
 @Getter
 @Setter
-@Component
+// @Component
 public class Parrot {
 
     private String name;
