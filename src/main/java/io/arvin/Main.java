@@ -7,12 +7,14 @@ import org.springframework.context.annotation.AnnotationConfigApplicationContext
 public class Main {
     public static void main(String[] args) {
         try(var context = new AnnotationConfigApplicationContext(ProjectConfig.class)) {
-            var parrot = context.getBean(io.arvin.model.Parrot.class);
+            var parrot = context.getBean("getParrot", io.arvin.model.Parrot.class);
             System.out.println("Parrot name: " + parrot.getName());
-            var parrot2 = context.getBean(io.arvin.model.Parrot.class);
-            System.out.println("Parrot2 name: " + (parrot == parrot2));
-            var parrot3 = context.getBean(io.arvin.model.Parrot.class);
-            System.out.println("Parrot3 name: " + (parrot == parrot3));            
+            var parrot2 = context.getBean("getParrot", io.arvin.model.Parrot.class); // referringg to bean by id, method name id by default
+            System.out.println("should be true: " + (parrot == parrot2));
+            var parrot3 = context.getBean("getParrot2", io.arvin.model.Parrot.class);
+            System.out.println("should be false: " + (parrot == parrot3));
+            var app = context.getBean(String.class);
+            System.out.println("App name: " + app);   
         }
     }
 }

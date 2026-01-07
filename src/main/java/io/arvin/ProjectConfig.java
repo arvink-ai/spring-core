@@ -14,4 +14,15 @@ public class ProjectConfig {
         p.setName("Polly");
         return p;
     }
+
+    @Bean
+    public Parrot getParrot2() {
+        var p = new Parrot();
+        p.setName(" Molly");
+        return p;
+    }
+    @Bean
+    public String getAppName(){
+        return "My AOP Application";
+    }
 }
