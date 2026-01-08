@@ -15,10 +15,7 @@ public class Main {
             comment.setAuthor("Arvin");
             comment.setText("Hello Sidd");
             var service = context.getBean(CommentService.class);
-            var service2 = context.getBean(CommentService.class);
-            System.out.println("different instances of comment service:" + (service != service2));
-            var userService = context.getBean(UserService.class);
-            System.out.println("same instace of repo in both services:" + (service.getCommentRepository() == userService.getCommentRepository()));
+            service.publishComment(comment);
         }
     }
 }

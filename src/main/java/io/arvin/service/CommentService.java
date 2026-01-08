@@ -8,6 +8,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
 import io.arvin.model.Comment;
+import io.arvin.processor.CommentProcessor;
 import io.arvin.proxy.CommentNotificationProxy;
 import io.arvin.repository.CommentRepository;
 import lombok.Getter;
@@ -29,7 +30,13 @@ public class CommentService {
     }
 
     public void publishComment(Comment comment){
-        commentRepository.storeComment(comment);
-        proxy.sendComment(comment);
+        var processor = new CommentProcessor();
+        processor.setComment(comment);
+        if(processor.validateComment()){
+            processor.logComment();
+            commentRepository.storeComment(comment);
+            proxy.sendComment(comment);
+        }
+
     }
 }
