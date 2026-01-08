@@ -1,6 +1,7 @@
 package io.arvin.model;
 
-import lombok.Data;
+import org.springframework.beans.factory.annotation.Autowired;
+
 import lombok.Getter;
 import lombok.Setter;
 
@@ -9,6 +10,7 @@ import lombok.Setter;
 public class Person {
     private String name;
 
+    @Autowired
     private Parrot parrot;
 
 }

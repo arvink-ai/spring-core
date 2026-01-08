@@ -14,7 +14,7 @@ public class Main {
             var p3 = context.getBean( io.arvin.model.Parrot.class);
             var person = context.getBean( "getPerson",io.arvin.model.Person.class);
             System.out.println("parrot and person " + (p3 == person.getParrot()));
-            var person2 = context.getBean( "getPerson2",io.arvin.model.Person.class);
+            var person2 = context.getBean( "getPerson",io.arvin.model.Person.class);
             System.out.println("parrot and person " + (person2.getParrot() == person.getParrot()));            
         }
     }

@@ -24,10 +24,10 @@ public class ProjectConfig {
         person.setParrot(getParrot());
         return person;
     }    
-    @Bean
-    public Person getPerson2(Parrot parrot){
-        var person =  new Person();
-        person.setParrot(parrot);
-        return person;
-    }    
+    // @Bean
+    // public Person getPerson2(Parrot parrot){
+    //     var person =  new Person();
+    //     person.setParrot(parrot);
+    //     return person;
+    // }    
 }
