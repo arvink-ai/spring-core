@@ -7,21 +7,23 @@ import org.springframework.stereotype.Component;
 import io.arvin.model.Comment;
 import io.arvin.proxy.CommentNotificationProxy;
 import io.arvin.repository.CommentRepository;
+import lombok.Getter;
 
 @Component
 public class CommentService {
 
-    private CommentRepository repo;
+    @Getter
+    private CommentRepository commentRepository;
     private CommentNotificationProxy proxy;
 
     @Autowired
     public CommentService(CommentRepository repo, @Qualifier("PUSH") CommentNotificationProxy proxy){
-        this.repo = repo;
+        this.commentRepository = repo;
         this.proxy = proxy;
     }
 
     public void publishComment(Comment comment){
-        repo.storeComment(comment);
+        commentRepository.storeComment(comment);
         proxy.sendComment(comment);
     }
 }
