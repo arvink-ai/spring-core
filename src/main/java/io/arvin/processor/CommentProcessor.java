@@ -10,11 +10,11 @@ public class CommentProcessor {
 
     private Comment comment;
 
-    public boolean validateComment(){
-        System.out.println("It followed all social media publishing rules of twitter posting. it is ok.");
+    public boolean validateComment(){ // it changes 
+        System.out.println("It followed all social media publishing rules of twitter posting. add ok to text.");
         return true; //
     }
     public void logComment(){
-        System.out.println("message comment logged.");
+        System.out.println("message comment logged.Add timetamp to comment");
     }
 }
