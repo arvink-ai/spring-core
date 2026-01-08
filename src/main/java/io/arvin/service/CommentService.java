@@ -1,6 +1,7 @@
 package io.arvin.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
 import io.arvin.model.Comment;
@@ -14,7 +15,7 @@ public class CommentService {
     private CommentNotificationProxy proxy;
 
     @Autowired
-    public CommentService(CommentRepository repo, CommentNotificationProxy proxy){
+    public CommentService(CommentRepository repo, @Qualifier("PUSH") CommentNotificationProxy proxy){
         this.repo = repo;
         this.proxy = proxy;
     }

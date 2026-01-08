@@ -1,12 +1,12 @@
 package io.arvin.proxy;
 
-import org.springframework.context.annotation.Primary;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
 import io.arvin.model.Comment;
 
 @Component
-@Primary
+@Qualifier("PUSH")
 public class SMSCommentNotificationProxy  implements CommentNotificationProxy{
 
     @Override
