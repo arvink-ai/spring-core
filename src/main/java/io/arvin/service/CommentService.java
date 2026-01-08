@@ -20,6 +20,7 @@ public class CommentService {
     public CommentService(CommentRepository repo, @Qualifier("PUSH") CommentNotificationProxy proxy){
         this.commentRepository = repo;
         this.proxy = proxy;
+        System.out.println("comment service inited");
     }
 
     public void publishComment(Comment comment){

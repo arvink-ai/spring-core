@@ -20,6 +20,7 @@ public class UserService {
     public UserService(CommentRepository repo, @Qualifier("PUSH") CommentNotificationProxy proxy){
         this.commentRepository = repo;
         this.proxy = proxy;
+        System.out.println("user service inited");
     }
 
     public void publishComment(Comment comment){
