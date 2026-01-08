@@ -2,6 +2,7 @@ package io.arvin.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Component;
 
 import io.arvin.model.Comment;
@@ -10,6 +11,7 @@ import io.arvin.repository.CommentRepository;
 import lombok.Getter;
 
 @Component
+@Lazy
 public class UserService {
 
     @Getter
