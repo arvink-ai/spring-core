@@ -3,14 +3,13 @@ package io.arvin.service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.config.BeanDefinition;
+import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
 import io.arvin.model.Comment;
-import io.arvin.processor.CommentProcessor;
 import io.arvin.proxy.CommentNotificationProxy;
-import io.arvin.repository.CommentRepository;
 import lombok.Getter;
 
 @Component
@@ -19,22 +18,21 @@ import lombok.Getter;
 public class CommentService {
 
     @Getter
-    private CommentRepository commentRepository;
     private CommentNotificationProxy proxy;
 
+    private ApplicationContext context;
     @Autowired
-    public CommentService(CommentRepository repo, @Qualifier("PUSH") CommentNotificationProxy proxy){
-        this.commentRepository = repo;
+    public CommentService(ApplicationContext context, @Qualifier("PUSH") CommentNotificationProxy proxy){
         this.proxy = proxy;
+        this.context = context;
         System.out.println("comment service inited");
     }
 
     public void publishComment(Comment comment){
-        var processor = new CommentProcessor();
+        var processor = context.getBean(io.arvin.processor.CommentProcessor.class);
         processor.setComment(comment);
         if(processor.validateComment()){
             processor.logComment();
-            commentRepository.storeComment(comment);
             proxy.sendComment(comment);
         }
 
